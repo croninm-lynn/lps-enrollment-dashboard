@@ -70,7 +70,7 @@ body{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-body);
 <section class='le-sec' id='bands'>
 <h2 class='le-h2'>Enrollment by grade band</h2>
 <p class='le-muted'>PK, K-2, 3-5, 6-8 and 9-12. Year-over-year change shows how many students each band gained or lost each year: within each band the bars run 2022-23, 2023-24, 2024-25, 2025-26, then the outlined bar comparing the November 2026 snapshot with the 2025-26 DESE count. Enrollment by year gives each band its own scale so its trend is easier to see. Students reported beyond grade 12 (SP) count in totals but in no band.</p>
-<div class='le-controls'><label>View <select class='dash-select le-bandview' aria-label='Grade band view'><option value='yoy'>Year-over-year change</option><option value='trend'>Enrollment by year</option></select></label></div>
+<div class='le-controls'><label>View <select class='dash-select le-bandview' aria-label='Grade band view'><option value='trend'>Enrollment by year</option><option value='yoy'>Year-over-year change</option></select></label></div>
 <div class='le-chart' id='band-chart' data-draw='bandChart'></div>
 <div class='le-tablewrap'><table class='le-table' id='band-table'><thead><tr><th>Band</th><th>2021-22</th><th>2022-23</th><th>2023-24</th><th>2024-25</th><th>2025-26</th><th>2026-27 (Nov)</th><th>Change vs 2025-26</th><th>Change since 2021-22</th><th>% since 2021-22</th></tr></thead><tbody data-draw='bandRows'></tbody></table></div>
 </section>
@@ -123,7 +123,7 @@ window.dash=(function(){
 })();
 </script>
 <script>
-window.LE={years:['2021-22','2022-23','2023-24','2024-25','2025-26','2026-27'],level:'',mode:'same_grade',bandView:'yoy'};
+window.LE={years:['2021-22','2022-23','2023-24','2024-25','2025-26','2026-27'],level:'',mode:'same_grade',bandView:'trend'};
 const leLoc=d3.formatLocale({decimal:'.',thousands:',',grouping:[3],currency:['$',''],minus:'-'});
 LE.n=v=>v==null?'—':leLoc.format(',')(v);
 LE.s=v=>v==null?'—':(v>0?'+':'')+leLoc.format(',')(v);
